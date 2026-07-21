@@ -1,11 +1,17 @@
 package com.example.studentcrud.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
+
+@Schema(description = "Student Entity")
 public class Student {
 
     // Student ID
+     @Schema(description = "Student ID", example = "101")
     private int id;
 
     // Student name
+     @Schema(description = "Student Name", example = "xxxxxxxxxxxxxxx yyyyyyyyyyy")
     private String name;
 
 

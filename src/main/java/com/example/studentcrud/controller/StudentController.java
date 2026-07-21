@@ -7,11 +7,17 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.studentcrud.model.Student;
 import com.example.studentcrud.service.StudentService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 
 
 @RestController
 @RequestMapping("/students")
+@Tag(name = "studentTTTTTTTTTT-controller", description = "Student CRUDDDDDDDDDDDDD APIs")
 public class StudentController {
 
 
@@ -29,12 +35,24 @@ public class StudentController {
 
 
     // CREATE STUDENT
-    @PostMapping
-    public Student createStudent(@RequestBody Student student) {
+   
+    @Operation(summary = "Create aaaaaaaaaaaa new student",
+          description = "Creates a new student in the database."
+    )
+     @ApiResponse(
+        responseCode = "201",
+        description = "Student created successfully",
+        content = @Content(
+            mediaType = "application/json",
+            schema = @Schema(implementation = Student.class)
+        )
+    )
+     @PostMapping
+  public Student createStudent(
+    @org.springframework.web.bind.annotation.RequestBody Student student) {
 
-        return studentService.createStudent(student);
-
-    }
+    return studentService.createStudent(student);
+}
 
 
 
